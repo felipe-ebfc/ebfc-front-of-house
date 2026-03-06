@@ -14,7 +14,7 @@ Browser → nginx proxy → OpenClaw (AI gateway)
 
 ## Live URL
 
-Deployed on Vercel: `https://ebfc-front-of-house.vercel.app`
+Deployed on Vercel: https://ebfc-front-of-house.vercel.app
 
 ## Asset Paths
 
@@ -74,7 +74,7 @@ Currently the nginx container serves brand assets locally. The goal is to refere
 
 ```nginx
 # nginx.conf — future improvement
-sub_filter '</head>' '<link rel="stylesheet" href="https://ebfc-front-of-house.vercel.app/brand/ebfc.css">...';
+sub_filter '</head>' '<link rel="stylesheet" href="https://ebfc-front-of-house.vercel.app/brand/ebfc.css"><script src="https://ebfc-front-of-house.vercel.app/brand/ebfc-init.js"></script></head>';
 ```
 
 This would allow brand updates without redeploying Docker containers.
