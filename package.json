@@ -1,0 +1,16 @@
+{
+  "name": "ebfc-front-of-house",
+  "version": "1.0.0",
+  "description": "EBFC AI Platform — Brand assets, front of house static layer and CDN for nginx proxy containers",
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "vercel": "^33.0.0"
+  }
+}

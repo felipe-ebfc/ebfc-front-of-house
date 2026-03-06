@@ -1,0 +1,311 @@
+/*
+ * EBFC AI — Brand Layer
+ * Overrides OpenClaw default CSS variables to apply EBFC brand identity.
+ * Injected via nginx sub_filter into the OpenClaw webchat HTML.
+ *
+ * Brand colors from Sarah's brand kit:
+ *   Navy Blue: #004AAD (primary)
+ *   Gold: #D4A827 (accent)
+ *   Background: #0D0D0F
+ *   Card: #141416
+ */
+
+/* ─── Dark Theme (default) ─── */
+:root {
+  /* Backgrounds */
+  --bg: #0D0D0F;
+  --bg-accent: #101012;
+  --bg-elevated: #141416;
+  --bg-hover: #1A1A1E;
+  --bg-muted: #1A1A1E;
+
+  /* Cards */
+  --card: #141416;
+  --card-foreground: #f4f4f5;
+  --card-highlight: rgba(255, 255, 255, .03);
+  --popover: #141416;
+  --popover-foreground: #f4f4f5;
+
+  /* Panels / Chrome */
+  --panel: #0D0D0F;
+  --panel-strong: #141416;
+  --panel-hover: #1A1A1E;
+  --chrome: rgba(13, 13, 15, .95);
+  --chrome-strong: rgba(13, 13, 15, .98);
+
+  /* Text */
+  --text: #e4e4e7;
+  --text-strong: #ffffff;
+  --chat-text: #e4e4e7;
+  --muted: #888888;
+  --muted-strong: #555555;
+  --muted-foreground: #888888;
+
+  /* Borders */
+  --border: rgba(0, 74, 173, 0.2);
+  --border-strong: rgba(0, 74, 173, 0.35);
+  --border-hover: rgba(212, 168, 39, 0.3);
+  --input: rgba(0, 74, 173, 0.2);
+
+  /* Accent — Gold */
+  --ring: #D4A827;
+  --accent: #D4A827;
+  --accent-hover: #E4C04A;
+  --accent-muted: #D4A827;
+  --accent-subtle: rgba(212, 168, 39, 0.15);
+  --accent-foreground: #0D0D0F;
+  --accent-glow: rgba(212, 168, 39, 0.25);
+
+  /* Primary — Gold */
+  --primary: #D4A827;
+  --primary-foreground: #0D0D0F;
+
+  /* Secondary */
+  --secondary: #141416;
+  --secondary-foreground: #f4f4f5;
+
+  /* Accent 2 — Blue */
+  --accent-2: #004AAD;
+  --accent-2-muted: rgba(0, 74, 173, .7);
+  --accent-2-subtle: rgba(0, 74, 173, .15);
+
+  /* Status colors */
+  --ok: #22c55e;
+  --ok-muted: rgba(34, 197, 94, .75);
+  --ok-subtle: rgba(34, 197, 94, .12);
+  --warn: #D4A827;
+  --warn-muted: rgba(212, 168, 39, .75);
+  --warn-subtle: rgba(212, 168, 39, .12);
+
+  /* Focus */
+  --focus: rgba(212, 168, 39, .25);
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--ring);
+  --focus-glow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ring), 0 0 20px var(--accent-glow);
+
+  /* Grid */
+  --grid-line: rgba(0, 74, 173, 0.06);
+}
+
+/* ─── Light Theme ─── */
+:root[data-theme="light"] {
+  --bg: #fafafa;
+  --bg-accent: #f5f5f5;
+  --bg-elevated: #ffffff;
+  --bg-hover: #f0f0f0;
+  --card: #ffffff;
+  --card-foreground: #18181b;
+  --panel: #fafafa;
+  --text: #3f3f46;
+  --text-strong: #18181b;
+  --accent: #9A7A1A;
+  --accent-hover: #D4A827;
+  --accent-subtle: rgba(212, 168, 39, .1);
+  --accent-foreground: #ffffff;
+  --primary: #9A7A1A;
+  --primary-foreground: #ffffff;
+  --ring: #9A7A1A;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+}
+
+/* ─── Brand Header ─── */
+/* Replace "OpenClaw" brand text with EBFC AI */
+.brand-title {
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+.brand-title::after {
+  content: "EBFC AI";
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  color: var(--text-strong);
+}
+
+/* Replace subtitle */
+.brand-sub {
+  font-size: 0 !important;
+}
+.brand-sub::after {
+  content: "AI COMPANION";
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+/* Replace logo with EBFC logo */
+.brand-logo img {
+  content: url("/brand/img/logo-square.png");
+}
+
+/* ─── User Bubbles — Blue instead of default accent ─── */
+.chat-group.user .chat-bubble,
+.chat-line.user .chat-bubble {
+  background: rgba(0, 74, 173, 0.2) !important;
+  border-color: rgba(0, 74, 173, 0.3) !important;
+}
+.chat-group.user .chat-bubble:hover,
+.chat-line.user .chat-bubble:hover {
+  background: rgba(0, 74, 173, 0.28) !important;
+}
+
+/* User avatar — blue */
+.chat-avatar.user {
+  background: rgba(0, 74, 173, 0.15);
+  color: #1A6CD4;
+}
+
+/* ─── Streaming pulse — gold ─── */
+@keyframes pulsing-border {
+  0%, 100% { border-color: var(--border); }
+  50% { border-color: #D4A827; }
+}
+@keyframes chatStreamPulse {
+  0%, 100% { border-color: var(--border); }
+  50% { border-color: #D4A827; }
+}
+
+/* ─── Send button — gold ─── */
+.btn.primary {
+  border-color: #D4A827;
+  background: #D4A827;
+  color: #0D0D0F;
+}
+.btn.primary:hover {
+  background: #E4C04A;
+  border-color: #E4C04A;
+  box-shadow: var(--shadow-md), 0 0 20px rgba(212, 168, 39, 0.25);
+}
+
+/* ─── Status dot — gold glow ─── */
+.statusDot.ok {
+  background: #D4A827;
+  box-shadow: 0 0 8px rgba(212, 168, 39, 0.5);
+}
+
+/* ─── Subtle background glow (like the brand page) ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 40% at 50% -5%, rgba(0, 74, 173, 0.08) 0%, transparent 65%);
+}
+
+/* ─── Nav active — gold ─── */
+.nav-item.active {
+  color: var(--text-strong);
+  background: rgba(212, 168, 39, 0.1);
+}
+.nav-item.active .nav-item__icon {
+  color: #D4A827;
+}
+
+/* ─── Hide the OpenClaw favicon and replace ─── */
+/* This is handled by nginx serving /brand/favicon.svg */
+
+/* ─── Welcome Overlay ─── */
+#ebfc-welcome-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(13, 13, 15, 0.96);
+  backdrop-filter: blur(12px);
+  animation: fadeIn 0.3s ease-out;
+}
+
+#ebfc-welcome-overlay.hiding {
+  animation: fadeOut 0.3s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+#ebfc-welcome-card {
+  text-align: center;
+  max-width: 480px;
+  padding: 48px 40px;
+  animation: riseIn 0.5s ease-out 0.1s backwards;
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#ebfc-welcome-card img {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 24px;
+  border-radius: 16px;
+}
+
+#ebfc-welcome-card h1 {
+  font-family: var(--font-display, 'Space Grotesk', sans-serif);
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.02em;
+}
+
+#ebfc-welcome-card h1 span {
+  color: #D4A827;
+}
+
+#ebfc-welcome-card .tagline {
+  font-size: 15px;
+  color: #888888;
+  margin: 0 0 32px 0;
+  line-height: 1.5;
+}
+
+#ebfc-welcome-card .start-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: #D4A827;
+  color: #0D0D0F;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  letter-spacing: 0.01em;
+}
+
+#ebfc-welcome-card .start-btn:hover {
+  background: #E4C04A;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(212, 168, 39, 0.3);
+}
+
+#ebfc-welcome-card .start-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2px;
+}
+
+#ebfc-welcome-card .version {
+  margin-top: 24px;
+  font-size: 11px;
+  color: #555555;
+  letter-spacing: 0.08em;
+}
